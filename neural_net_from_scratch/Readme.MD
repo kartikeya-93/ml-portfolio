@@ -2,7 +2,7 @@
 
 A fully-connected neural network built using only NumPy. No PyTorch, no TensorFlow model — every forward pass, backpropagation step, and weight update is written by hand.
 
-Trained on MNIST handwritten digits. Achieves ~97.5% test accuracy in 20 epochs.
+The NumPy classifier reached **98.30% test accuracy** after 20 epochs on MNIST in a fresh run.
 
 ---
 
@@ -76,18 +76,17 @@ cd src
 python train.py
 ```
 
-Training output:
+Selected output from that run
+
 ```
 Loaded MNIST: train=50000, val=10000, test=10000
 
-Epoch   1/20  |  loss: 0.4823  |  train acc: 0.8701  |  val acc: 0.9312
-Epoch   5/20  |  loss: 0.1724  |  train acc: 0.9502  |  val acc: 0.9591
-  [lr decay] → 0.05000
-Epoch  10/20  |  loss: 0.0891  |  train acc: 0.9743  |  val acc: 0.9698
-  [lr decay] → 0.02500
-Epoch  20/20  |  loss: 0.0612  |  train acc: 0.9821  |  val acc: 0.9761
+Epoch   1/20  |  loss: 0.2762  |  train acc: 0.9149  |  val acc: 0.9619
+Epoch   5/20  |  loss: 0.0440  |  train acc: 0.9885  |  val acc: 0.9727
+Epoch  10/20  |  loss: 0.0048  |  train acc: 0.9989  |  val acc: 0.9816
+Epoch  20/20  |  loss: 0.0024  |  train acc: 1.0000  |  val acc: 0.9823
 
-Test accuracy: 0.9754
+Test accuracy: 0.9830
 ```
 
 The first run downloads MNIST if it is missing from the Keras cache. Plots are saved to `results/` in the project directory. Accuracy varies with the network's random initialization.
@@ -120,10 +119,11 @@ Rather than updating weights after every single sample (slow, noisy) or after th
 
 | Metric | Value |
 |--------|-------|
-| Test accuracy | ~97.5% |
+| Test accuracy in the 20-epoch run | 98.30% |
 | Epochs | 20 |
 | Batch size | 128 |
-| Training time | ~3 min (CPU) |
+
+The [exploration notebook](notebooks/exploration.ipynb) includes a saved five-epoch run with **97.49% test accuracy**. To run it interactively, install JupyterLab in the same Python environment and launch it from the project directory with `python -m jupyterlab notebooks/exploration.ipynb`.
 
 ---
 

@@ -6,11 +6,11 @@ Can we predict which existing customers will place another order within 30 days 
 
 The source is Daqing Chen’s Online Retail dataset, which records invoice line items from a UK-based online retailer. UCI distributes it under CC BY 4.0. [UCI Online Retail dataset](https://doi.org/10.24432/C5BW33)
 
-If the source workbook is missing, download the archive from UCI and extract `Online Retail.xlsx` into `data/raw/`. From the project directory, install the dependencies and open the exploration notebook in JupyterLab.
+From the project directory, create `data/raw/` and extract `Online Retail.xlsx` there from the UCI download. The workbook and generated orders CSV are kept locally, so a fresh clone needs the workbook before running the cleaning script.
 
 ```bash
+mkdir -p data/raw
 python -m pip install -r requirements.txt
-python -m jupyterlab notebooks/01_exploration.ipynb
 ```
 
 ## Build the order history
@@ -49,4 +49,4 @@ python src/model.py
 3. Use [03_analysis.ipynb](notebooks/03_analysis.ipynb) to explore repeat-purchase rates by scoring month and purchase history and regenerate the [figure](results/figures/repeat_purchase_rates.png).
 4. Use [04_modelling.ipynb](notebooks/04_modelling.ipynb) to reproduce and interpret the holdout comparison.
 
-Keep original source files in `data/raw/` and write cleaned outputs to `data/processed/`.
+Open the workflow notebooks from the project directory with `python -m jupyterlab notebooks/`.

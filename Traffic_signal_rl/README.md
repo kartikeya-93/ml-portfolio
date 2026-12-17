@@ -37,12 +37,14 @@ python -m pip install numpy
 python src/evaluate.py results/checkpoint.npz results/seed_1/checkpoint.npz results/seed_2/checkpoint.npz
 ```
 
-To retrain all three models, run the following commands. They write checkpoints, episode rewards, losses, and exploration rates to the corresponding results directories.
+To retrain all three models, run the following commands. They replace the checkpoints, episode rewards, losses, and exploration rates in the corresponding results directories. Use `--output-dir` to save a run elsewhere.
 
 ```bash
 python src/train.py --seed 0
 python src/train.py --seed 1
 python src/train.py --seed 2
 ```
+
+Retraining all three seeds during verification reproduced the saved checkpoint arrays, training metrics, and the held-out evaluation table.
 
 The [training analysis notebook](notebooks/training_analysis.ipynb) uses Matplotlib and contains the original model's learning curves, default-load baseline comparison, and example queue trace.

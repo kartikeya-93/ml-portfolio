@@ -1,4 +1,4 @@
-  # Snake RL — Deep Q-Network from Scratch
+# Snake RL — Deep Q-Network from Scratch
 
 A Snake-playing agent trained with Deep Q-Learning (DQN), implemented entirely in
 NumPy — no ML frameworks. Second project in a broader `ml-portfolio/` series,
@@ -73,7 +73,7 @@ Trained for 1,000 episodes:
 
 See the [training reward curve](results/reward_curve.png) and the [training analysis notebook](notebooks/training_analysis.ipynb).
 
-**Greedy evaluation** (epsilon=0, 20 episodes, food-placement seed 0):
+**Greedy evaluation of the included weights** (epsilon=0, 20 episodes, food-placement seed 0)
 
 | Metric | Value |
 |---|---|
@@ -81,12 +81,12 @@ See the [training reward curve](results/reward_curve.png) and the [training anal
 | Average total reward | 624.80 |
 | Best score | 42 |
 
-The saved agent ate between 9 and 42 pieces of food across these episodes.
+The saved agent ate between 9 and 42 pieces of food across these episodes. A fresh 1,000-episode training run averaged 28.20 pieces of food in the same evaluation. Training uses random initialization and exploration, so scores can vary.
 
 ## Project Structure
 
 ```
-02-snake-rl/
+snake_rl/
 ├── env/
 │   └── snake_env.py       # game logic, state vector, reward shaping
 ├── agent/
@@ -96,22 +96,25 @@ The saved agent ate between 9 and 42 pieces of food across these episodes.
 │   └── training_analysis.ipynb
 ├── results/
 │   ├── reward_curve.png
-│   └── demo.gif
+│   ├── demo.gif
+│   └── weights.npz
+├── tests/
+│   └── test_snake_env.py
 ├── train.py                 # training loop
 ├── evaluate.py               # greedy evaluation + gif recording
 ├── requirements.txt
-└── README.md
+└── README.MD
 ```
 
 ## Running It
 
 ```bash
-pip install -r requirements.txt
-
-python train.py       # trains for 1000 episodes, saves weights + reward curve
-python evaluate.py --seed 0  # reproduces the greedy evaluation and saves demo.gif
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests
+python evaluate.py --seed 0
 ```
+
+Run these commands from the project directory. The evaluator loads the included weights and rewrites `results/demo.gif`. To retrain for 1,000 episodes, run `python train.py`. Training replaces `results/weights.npz` and `results/reward_curve.png`.
 
 ## Key Learnings
 
@@ -129,6 +132,4 @@ python -m unittest discover -s tests
 
 ## Next Project
 
-`03-traffic-signal-rl/` — a DQN agent for traffic signal control (state:
-queue/phase vector, action: NS/EW green, reward: negative waiting cars),
-reusing this same DQN/replay-buffer core with a different environment.
+The [Traffic Signal Control project](../Traffic_signal_rl/README.md) applies the same DQN and replay-buffer approach to a simulated intersection.
