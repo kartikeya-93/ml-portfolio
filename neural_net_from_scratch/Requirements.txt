@@ -1,0 +1,3 @@
+numpy>=1.24
+matplotlib>=3.7
+tensorflow>=2.12      # used only for MNIST download — no model is built
